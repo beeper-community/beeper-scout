@@ -1,0 +1,29 @@
+{
+  "name": "beeper-scout",
+  "version": "1.0.0",
+  "description": "Discover, analyze, and curate the Beeper ecosystem",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "scout": "tsx src/index.ts",
+    "scout:github": "tsx src/index.ts github",
+    "scout:matrix": "tsx src/index.ts matrix",
+    "scout:reddit": "tsx src/index.ts reddit",
+    "analyze": "tsx src/index.ts analyze",
+    "publish": "tsx src/index.ts publish"
+  },
+  "dependencies": {
+    "@huggingface/inference": "^2.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.3"
+  },
+  "packageManager": "pnpm@8.15.0",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
