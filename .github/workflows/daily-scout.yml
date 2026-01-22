@@ -12,6 +12,7 @@ permissions:
 jobs:
   scout:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -49,11 +50,12 @@ jobs:
           git config --local user.name "github-actions[bot]"
           git add data/
           git diff --staged --quiet || git commit -m "chore: update scout data [skip ci]"
+          git pull --rebase
           git push
 
       - name: Publish to awesome-beeper
         if: ${{ vars.AUTO_PUBLISH == 'true' }}
         env:
           AWESOME_BEEPER_REPO: ${{ vars.AWESOME_BEEPER_REPO }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GH_PAT }}
         run: pnpm publish
