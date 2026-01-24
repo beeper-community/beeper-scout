@@ -10,9 +10,15 @@
  */
 
 import { Command } from 'commander';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
-import type { ScoutConfig } from './adapters/types.js';
+import type { ScoutConfig, Finding, CollectOptions } from './adapters/types.js';
+import {
+  initializeAdapters,
+  getAdapter,
+  getAllAdapters,
+  getAvailableAdapters,
+} from './adapters/index.js';
 
 const VERSION = '2.0.0';
 
@@ -41,20 +47,127 @@ program
   .option('-d, --deep', 'Full historical scan (slower)')
   .option('--since <date>', 'Only scout since this date (ISO format)')
   .option('--until <date>', 'Only scout until this date (ISO format)')
+  .option('-l, --limit <number>', 'Maximum findings to collect', '100')
+  .option('-k, --keywords <words>', 'Filter by keywords (comma-separated)')
+  .option('-o, --output <path>', 'Output file path (default: data/findings.json)')
   .option('-q, --quiet', 'Minimal output')
   .action(async (options) => {
-    console.log('🔍 Starting scout operation...');
-    console.log('   Options:', options);
-
-    // TODO: Implement scouting with adapters
-    console.log('\n   [Scout implementation pending - Phase 1]');
-    console.log('   Sources configured:');
+    console.log('🔍 Starting scout operation...\n');
 
     const config = loadConfig();
-    for (const [name, source] of Object.entries(config.sources)) {
-      const status = source.enabled ? '✓' : '○';
-      console.log(`   ${status} ${name} (priority ${source.priority})`);
+
+    // Initialize adapters
+    await initializeAdapters(config);
+
+    // Get available adapters
+    const availableAdapters = await getAvailableAdapters();
+
+    if (availableAdapters.length === 0) {
+      console.log('❌ No sources available. Make sure Beeper Desktop is running.');
+      process.exit(1);
     }
+
+    // Filter to specific source if requested
+    const adaptersToUse = options.source
+      ? availableAdapters.filter((a) => a.name === options.source)
+      : availableAdapters;
+
+    if (adaptersToUse.length === 0) {
+      console.log(`❌ Source "${options.source}" not available.`);
+      console.log('   Available sources:', availableAdapters.map((a) => a.name).join(', '));
+      process.exit(1);
+    }
+
+    // Build collect options
+    const collectOptions: CollectOptions = {
+      deep: options.deep,
+      limit: parseInt(options.limit, 10),
+      roomId: options.room,
+      since: options.since ? new Date(options.since) : undefined,
+      until: options.until ? new Date(options.until) : undefined,
+      keywords: options.keywords?.split(',').map((k: string) => k.trim()),
+      onProgress: options.quiet
+        ? undefined
+        : (progress) => {
+            process.stdout.write(
+              `\r   [${progress.source}] ${progress.phase}: ${progress.current} findings ${progress.message ? `- ${progress.message.slice(0, 40)}` : ''}`
+            );
+          },
+    };
+
+    // Collect findings from all adapters
+    const allFindings: Finding[] = [];
+
+    for (const adapter of adaptersToUse) {
+      console.log(`\n📡 Scouting ${adapter.name}...`);
+
+      try {
+        for await (const finding of adapter.collect(collectOptions)) {
+          allFindings.push(finding);
+        }
+        console.log(`\n   ✓ Found ${allFindings.length} findings from ${adapter.name}`);
+      } catch (error) {
+        console.error(
+          `\n   ❌ Error from ${adapter.name}:`,
+          error instanceof Error ? error.message : String(error)
+        );
+      }
+    }
+
+    console.log(`\n📊 Total findings: ${allFindings.length}`);
+
+    // Save findings to file
+    if (allFindings.length > 0) {
+      const outputPath = options.output || join(process.cwd(), 'data', 'findings.json');
+      const outputDir = join(outputPath, '..');
+
+      if (!existsSync(outputDir)) {
+        mkdirSync(outputDir, { recursive: true });
+      }
+
+      writeFileSync(
+        outputPath,
+        JSON.stringify(
+          {
+            scoutedAt: new Date().toISOString(),
+            totalFindings: allFindings.length,
+            sources: adaptersToUse.map((a) => a.name),
+            options: {
+              deep: options.deep,
+              since: options.since,
+              until: options.until,
+              keywords: options.keywords,
+            },
+            findings: allFindings,
+          },
+          null,
+          2
+        )
+      );
+
+      console.log(`\n💾 Saved to: ${outputPath}`);
+
+      // Show summary by category
+      const byCategory: Record<string, number> = {};
+      const byType: Record<string, number> = {};
+
+      for (const f of allFindings) {
+        byCategory[f.category] = (byCategory[f.category] || 0) + 1;
+        byType[f.type] = (byType[f.type] || 0) + 1;
+      }
+
+      console.log('\n📈 By Category:');
+      for (const [cat, count] of Object.entries(byCategory).sort((a, b) => b[1] - a[1])) {
+        console.log(`   ${cat}: ${count}`);
+      }
+
+      console.log('\n📝 By Type:');
+      for (const [type, count] of Object.entries(byType).sort((a, b) => b[1] - a[1])) {
+        console.log(`   ${type}: ${count}`);
+      }
+    }
+
+    console.log('\n✅ Scout complete!');
   });
 
 // Analyze command - run analysis on collected data
@@ -109,25 +222,53 @@ program
     console.log('📊 Beeper Scout Status\n');
 
     const config = loadConfig();
+
+    // Initialize and check adapters
+    await initializeAdapters(config);
+
     console.log('Sources:');
+    const allAdapters = getAllAdapters();
+    const availableAdapters = await getAvailableAdapters();
+
     for (const [name, source] of Object.entries(config.sources)) {
-      const status = source.enabled ? '✓ enabled' : '○ disabled';
-      console.log(`  ${name}: ${status} (priority ${source.priority})`);
+      const adapter = getAdapter(name as any);
+      const isAvailable = adapter ? availableAdapters.includes(adapter) : false;
+      const enabledStatus = source.enabled ? '✓' : '○';
+      const availStatus = isAvailable ? '🟢' : '🔴';
+      console.log(`  ${availStatus} ${name}: ${enabledStatus} enabled (priority ${source.priority})`);
     }
 
     // Check for existing data
     const dataDir = join(process.cwd(), 'data');
-    if (existsSync(dataDir)) {
-      console.log('\nData directories:');
-      const dirs = ['sources', 'aggregated', 'reports'];
-      for (const dir of dirs) {
-        const path = join(dataDir, dir);
-        console.log(`  ${dir}/: ${existsSync(path) ? '✓' : '○'}`);
+    console.log('\nData Status:');
+
+    // Check findings file
+    const findingsPath = join(dataDir, 'findings.json');
+    if (existsSync(findingsPath)) {
+      try {
+        const findings = JSON.parse(readFileSync(findingsPath, 'utf-8'));
+        console.log(`  ✓ findings.json: ${findings.totalFindings || 0} findings`);
+        console.log(`    Last scouted: ${findings.scoutedAt || 'unknown'}`);
+      } catch {
+        console.log('  ○ findings.json: exists but unreadable');
       }
+    } else {
+      console.log('  ○ findings.json: not found (run "scout" to create)');
     }
 
-    console.log('\nLast collection: (not yet implemented)');
-    console.log('Findings count: (not yet implemented)');
+    // Check data directories
+    const dirs = ['beeper-dev-community', 'aggregated', 'reports'];
+    for (const dir of dirs) {
+      const path = join(dataDir, dir);
+      console.log(`  ${existsSync(path) ? '✓' : '○'} ${dir}/`);
+    }
+
+    console.log('\n💡 Tips:');
+    if (!availableAdapters.some((a) => a.name === 'beeper-mcp')) {
+      console.log('  • Start Beeper Desktop to enable the beeper-mcp source');
+    }
+    console.log('  • Run "pnpm scout" to collect findings');
+    console.log('  • Run "pnpm scout --deep" for full historical scan');
   });
 
 // Sources command - list configured sources

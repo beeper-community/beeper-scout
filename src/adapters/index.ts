@@ -7,12 +7,13 @@
 
 export * from './types.js';
 
-// Adapter implementations will be added here as they're built:
-// export { BeeperMcpAdapter } from './beeper-mcp.js';
-// export { GitHubAdapter } from './github.js';
-// export { RedditAdapter } from './reddit.js';
+// Adapter implementations
+export { BeeperMCPAdapter, createBeeperMCPAdapter, quickSearch } from '../sources/beeper-mcp.js';
+// export { GitHubAdapter } from '../sources/github.js';
+// export { RedditAdapter } from '../sources/reddit.js';
 
 import type { SourceAdapter, SourceType, ScoutConfig } from './types.js';
+import { BeeperMCPAdapter } from '../sources/beeper-mcp.js';
 
 /**
  * Registry of all available adapters
@@ -60,7 +61,34 @@ export async function getAvailableAdapters(): Promise<SourceAdapter[]> {
  * Initialize adapters based on configuration
  */
 export async function initializeAdapters(config: ScoutConfig): Promise<void> {
-  // This will be implemented as we build each adapter
-  // For now, just log what would be initialized
-  console.log('Initializing adapters with config:', Object.keys(config.sources));
+  console.log('[Adapters] Initializing sources:', Object.keys(config.sources));
+
+  // Initialize Beeper MCP adapter (uses Matrix API)
+  if (config.sources['beeper-mcp']?.enabled) {
+    const beeperConfig = config.sources['beeper-mcp'];
+    const adapter = new BeeperMCPAdapter({
+      homeserverUrl: 'https://matrix.beeper.com',
+      accessToken: process.env.MATRIX_ACCESS_TOKEN || '',
+      timeout: beeperConfig.timeout || 30000,
+    });
+    registerAdapter(adapter);
+
+    const available = await adapter.isAvailable();
+    console.log(`[Adapters] Beeper MCP (Matrix): ${available ? '✓ available' : '○ unavailable'}`);
+    if (!available) {
+      console.log('   Set MATRIX_ACCESS_TOKEN environment variable to enable');
+    }
+  }
+
+  // TODO: Initialize GitHub adapter
+  // if (config.sources.github?.enabled) {
+  //   const adapter = new GitHubAdapter(config.sources.github);
+  //   registerAdapter(adapter);
+  // }
+
+  // TODO: Initialize Reddit adapter
+  // if (config.sources.reddit?.enabled) {
+  //   const adapter = new RedditAdapter(config.sources.reddit);
+  //   registerAdapter(adapter);
+  // }
 }
