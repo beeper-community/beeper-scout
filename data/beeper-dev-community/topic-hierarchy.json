@@ -1,0 +1,308 @@
+{
+  "metadata": {
+    "roomId": "!VRvJRVNZDbRuKAsKvK:beeper.com",
+    "roomName": "Beeper Developer Community",
+    "scoutedAt": "2026-01-24T06:00:00.000Z",
+    "participants": 463,
+    "scoutMethod": "recursive-topic-expansion"
+  },
+  "topicHierarchy": {
+    "desktop-api": {
+      "name": "Desktop API & SDK",
+      "description": "Beeper's local REST API for developers to build integrations",
+      "heat": "high",
+      "subtopics": {
+        "cli-beta": {
+          "name": "CLI Beta Testing",
+          "description": "New command-line interface for Desktop API",
+          "status": "beta",
+          "keyPeople": ["batuhan"],
+          "keyMessages": [
+            "anyone wanna beta test our new Beeper Desktop API CLI?",
+            "CLI is for the Desktop API and isn't running Beeper headless - two different products"
+          ]
+        },
+        "headless-mode": {
+          "name": "Headless Mode",
+          "description": "Running Beeper without GUI for server deployments",
+          "status": "highly-requested",
+          "useCases": ["docker", "homelab", "server", "multi-tenancy", "automations"],
+          "keyMessages": [
+            "there is a long way to go for headless usage",
+            "we do want to make the Desktop app at least work headless, but not in the short term roadmap",
+            "working on a headless/hostable version that handles decryption/webhooks"
+          ]
+        },
+        "attachments-api": {
+          "name": "Attachments API",
+          "description": "Sending and receiving file attachments via API",
+          "status": "just-shipped",
+          "keyMessages": [
+            "attachment support will land today to Nightly",
+            "next nightly update has attachment uploads + message editing"
+          ]
+        },
+        "message-editing": {
+          "name": "Message Editing",
+          "description": "Edit sent messages via API",
+          "status": "just-shipped"
+        },
+        "feature-requests": {
+          "name": "Feature Requests",
+          "items": ["mark as read", "chat labels", "linked_message_id for replies"]
+        }
+      }
+    },
+    "mcp": {
+      "name": "MCP (Model Context Protocol)",
+      "description": "Beeper's MCP server for AI/LLM integrations",
+      "heat": "very-high",
+      "subtopics": {
+        "n8n-integration": {
+          "name": "n8n Integration",
+          "description": "Connecting Beeper to n8n automation workflows",
+          "challenges": ["docker networking", "localhost restriction", "reverse proxy needed"],
+          "solutions": ["nginx reverse proxy", "run n8n natively", "mcp client node"],
+          "keyPeople": ["Robert", "lohokur", "jasonryer", "anastasiabelenkii"]
+        },
+        "claude-desktop": {
+          "name": "Claude Desktop",
+          "description": "Connecting Beeper MCP to Claude Desktop app",
+          "setup": ".dxt file installation",
+          "keyMessages": [
+            "only works with Claude Desktop, to connect to claude.ai/mobile app, you'll need to expose your computer"
+          ]
+        },
+        "poke-integration": {
+          "name": "Poke.com",
+          "description": "AI assistant that uses Beeper MCP for messaging",
+          "useCases": ["auto-responders", "transaction categorization", "calendar integration"],
+          "keyPeople": ["Adrien", "keith"]
+        },
+        "emacs-mcp": {
+          "name": "Emacs (mcp.el)",
+          "issues": ["timeout errors"]
+        },
+        "raycast": {
+          "name": "Raycast Integration",
+          "issues": ["client secret not found error"]
+        },
+        "codemode": {
+          "name": "Codemode Consideration",
+          "description": "Making MCP just 'docs + code runner' for one-shot complex operations",
+          "status": "considering",
+          "keyMessages": [
+            "considering making the MCP just 'codemode' with two tools: docs and code runner"
+          ]
+        }
+      }
+    },
+    "webhooks": {
+      "name": "Webhooks",
+      "description": "Real-time event notifications from Beeper",
+      "heat": "critical",
+      "status": "planned",
+      "keyMessages": [
+        "#1 request by far, not everyone calls it webhooks but everyone needs a way to be notified",
+        "One day, hopefully, Beeper will have webhooks (it's planned)"
+      ],
+      "workarounds": [
+        {"name": "polling daemon", "author": "Rishi", "url": "gist.github.com/notnotrishi/0f2c92f48f55c19c7feb6b81f767b634"},
+        {"name": "poke 15min interval", "author": "Adrien"}
+      ]
+    },
+    "bridges": {
+      "name": "Bridge Development",
+      "description": "Creating bridges to connect messaging platforms to Beeper/Matrix",
+      "heat": "high",
+      "subtopics": {
+        "dating-apps": {
+          "name": "Dating App Bridges",
+          "platforms": ["Tinder", "Bumble", "Hinge"],
+          "status": "bounty-available",
+          "difficulty": "hard - reverse engineering required",
+          "resources": {
+            "platform-bumble": {
+              "url": "https://github.com/TextsHQ/platform-bumble",
+              "description": "Open-sourced Bumble reverse engineering from Texts.com"
+            }
+          },
+          "keyMessages": [
+            "dating apps are highly requested but they are hard",
+            "we reverse engineered bumble 2 years ago for Texts.com, can open source that"
+          ]
+        },
+        "groupme": {
+          "name": "GroupMe Bridge",
+          "status": "bounty-available",
+          "repo": "https://github.com/beeper/groupme",
+          "notes": "Hasn't been updated in years, needs bridgev2 rewrite",
+          "keyPeople": ["ringofowl"]
+        },
+        "teams": {
+          "name": "Teams Bridge",
+          "repo": "https://github.com/martinp0/beeper-teams-bridge",
+          "author": "Martin Pohl"
+        },
+        "hostex": {
+          "name": "Hostex Bridge",
+          "repo": "https://github.com/keithah/matrix-hostex-bridge",
+          "author": "keith",
+          "notes": "Vibe coded with Claude Code!"
+        },
+        "claude-code-bridges": {
+          "name": "Claude Code for Bridge Development",
+          "description": "Using Claude Code to 'vibe code' bridges",
+          "keyMessages": [
+            "claude code is really, really good. if you can write even pseudo code in any language, it can convert that to go",
+            "I recently wrote a new bridge completely with claude code and it Just Works, mostly",
+            "hard part is the reverse engineering and testing, not coding anymore"
+          ],
+          "keyPeople": ["batuhan", "keith"]
+        }
+      }
+    },
+    "automation": {
+      "name": "Automation & Workflows",
+      "description": "Automating tasks with Beeper API",
+      "heat": "high",
+      "subtopics": {
+        "n8n-workflows": {
+          "name": "n8n Workflows",
+          "examples": ["auto-reply", "AI agents", "message forwarding", "24hr digest"]
+        },
+        "poke-automations": {
+          "name": "Poke.com Automations",
+          "examples": ["splitwise transactions", "calendar events from group chats", "proactive alerts"],
+          "comparison": "like IFTTT or Zapier"
+        },
+        "beeper-automations": {
+          "name": "beeper-automations",
+          "repo": "https://github.com/ErdemGKSL/beeper-automations",
+          "author": "erdemdev"
+        }
+      }
+    },
+    "export": {
+      "name": "Export & Archival",
+      "description": "Exporting chat data from Beeper",
+      "heat": "medium",
+      "subtopics": {
+        "beepex": {
+          "name": "beepex",
+          "repo": "https://github.com/johnburnett/beepex",
+          "author": "John Burnett",
+          "description": "Bulk chat export tool"
+        },
+        "threading-visualization": {
+          "name": "Thread Visualization",
+          "description": "Representing conversations as interleaving threads",
+          "author": "devalias",
+          "keyMessages": [
+            "exploring a way to represent chat conversations that goes beyond the usual flat, chronological scroll"
+          ]
+        },
+        "whatsapp-export": {
+          "name": "WhatsApp Export",
+          "status": "possible via API",
+          "import": "not planned"
+        }
+      }
+    },
+    "community-projects": {
+      "name": "Community Projects",
+      "description": "Projects built by the community",
+      "projects": {
+        "update-beeper": {
+          "name": "update-beeper",
+          "repo": "https://github.com/beeper-community/update-beeper",
+          "author": "rob",
+          "description": "Arch Linux Beeper updater with self-healing and rollback"
+        },
+        "beeper-pulse": {
+          "name": "beeper-pulse",
+          "repo": "https://github.com/beeper-community/beeper-pulse",
+          "author": "rob",
+          "description": "Automated monitoring and status page for Beeper ecosystem"
+        },
+        "beepcli": {
+          "name": "beepcli",
+          "repo": "https://github.com/blqke/beepcli",
+          "author": "jlibert",
+          "description": "CLI with SKILL.md for Claude agent integration"
+        },
+        "gomuks": {
+          "name": "gomuks",
+          "repo": "https://github.com/gomuks/gomuks",
+          "description": "Terminal Matrix client"
+        },
+        "beeper-deeplinks-docs": {
+          "name": "Beeper Deep Links Documentation",
+          "url": "https://gist.github.com/0xdevalias/3d2f5a861335cc1277b21a29d1285cfe",
+          "author": "devalias"
+        }
+      }
+    },
+    "platforms": {
+      "name": "Platform-Specific Topics",
+      "subtopics": {
+        "imessage": {
+          "name": "iMessage",
+          "limitations": ["Mac only", "no sync on Desktop", "only via API when headless"],
+          "integration": "BlueBubbles for self-hosted",
+          "keyMessages": [
+            "Unfortunately we can't support iMessage on anywhere but our Mac app",
+            "iMessage doesn't provide sync on Beeper Desktop"
+          ]
+        },
+        "whatsapp": {
+          "name": "WhatsApp",
+          "modes": ["cloud bridge", "local bridge"],
+          "issues": ["local disconnects on app open", "backfill incomplete"],
+          "themes": ["WhatsApp theme by harry"]
+        },
+        "instagram": {
+          "name": "Instagram",
+          "issues": ["username not shown in search", "display name only"],
+          "self-hosting": "sh-instagram bridge",
+          "keyMessages": [
+            "usernames are important in some networks like Instagram, we'll relay this to the team"
+          ]
+        }
+      }
+    }
+  },
+  "keyPeople": {
+    "beeper-team": [
+      {"name": "batuhan", "role": "Beeper team, main community liaison"},
+      {"name": "tulir", "role": "Bridge developer (maunium.net)"},
+      {"name": "Eric Migicovsky", "role": "Beeper founder, Pebble connection"}
+    ],
+    "community": [
+      {"name": "devalias", "contributions": ["deep links docs", "thread visualization", "reverse engineering"]},
+      {"name": "John Burnett", "contributions": ["beepex", "API bug reports"]},
+      {"name": "keith", "contributions": ["matrix-hostex-bridge", "Poke power user"]},
+      {"name": "Adrien", "contributions": ["Poke automations", "community help"]},
+      {"name": "jasonryer", "contributions": ["n8n expertise", "AI automations"]},
+      {"name": "Rishi", "contributions": ["polling daemon", "API testing"]},
+      {"name": "rob", "contributions": ["update-beeper", "beeper-pulse"]}
+    ]
+  },
+  "emergingTrends": [
+    {
+      "trend": "Vibe Coding Bridges",
+      "description": "Using Claude Code to write bridges with minimal coding experience",
+      "evidence": ["batuhan wrote a bridge with Claude Code", "keith vibe coded matrix-hostex-bridge"]
+    },
+    {
+      "trend": "AI Assistants via MCP",
+      "description": "Using Poke.com and Claude with Beeper MCP for intelligent automation",
+      "evidence": ["Poke automations replacing IFTTT/Zapier", "Claude Desktop integration popular"]
+    },
+    {
+      "trend": "Headless/Server Deployment",
+      "description": "Strong demand for running Beeper without GUI for automation and server use",
+      "evidence": ["Repeated requests across months", "Docker deployment interest", "Homelab use cases"]
+    }
+  ]
+}

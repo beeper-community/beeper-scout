@@ -1,0 +1,63 @@
+{
+  "sources": {
+    "beeper-mcp": {
+      "enabled": true,
+      "baseUrl": "http://localhost:23373",
+      "priority": 1,
+      "timeout": 30000
+    },
+    "github": {
+      "enabled": true,
+      "priority": 2,
+      "repos": [
+        "beeper/*",
+        "beeper-community/*",
+        "TextsHQ/platform-*",
+        "mautrix/*"
+      ],
+      "watchReleases": true,
+      "watchIssues": true
+    },
+    "reddit": {
+      "enabled": true,
+      "priority": 3,
+      "subreddits": ["beeper"],
+      "minScore": 5
+    }
+  },
+  "analysis": {
+    "aiEnabled": true,
+    "model": "claude-sonnet-4-20250514",
+    "deduplication": true,
+    "enrichment": true,
+    "maxTokens": 4096
+  },
+  "storage": {
+    "dataDir": "./data",
+    "archiveFormat": "jsonl",
+    "compression": false,
+    "retentionDays": 365
+  },
+  "reports": {
+    "outputDir": "./data/reports",
+    "formats": ["markdown", "json"],
+    "includeTimeline": true
+  },
+  "daemon": {
+    "enabled": false,
+    "schedules": {
+      "beeper-mcp": "0 * * * *",
+      "github": "0 */6 * * *",
+      "reddit": "0 */12 * * *"
+    },
+    "weeklyReport": "0 0 * * 0",
+    "healthCheck": {
+      "enabled": true,
+      "interval": 300
+    }
+  },
+  "notifications": {
+    "enabled": false,
+    "channels": []
+  }
+}

@@ -1,29 +1,53 @@
 {
   "name": "beeper-scout",
-  "version": "1.0.0",
-  "description": "Discover, analyze, and curate the Beeper ecosystem",
+  "version": "2.0.0",
+  "description": "Automated scouting system for the Beeper ecosystem - collects findings from Matrix rooms, GitHub, and Reddit",
   "private": true,
   "type": "module",
+  "bin": {
+    "beeper-scout": "./dist/cli.js"
+  },
   "scripts": {
     "build": "tsc",
     "typecheck": "tsc --noEmit",
-    "scout": "tsx src/index.ts",
-    "scout:github": "tsx src/index.ts github",
-    "scout:matrix": "tsx src/index.ts matrix",
-    "scout:reddit": "tsx src/index.ts reddit",
-    "analyze": "tsx src/index.ts analyze",
-    "publish": "tsx src/index.ts publish"
+    "dev": "tsx watch src/cli.ts",
+    "scout": "tsx src/cli.ts scout",
+    "scout:deep": "tsx src/cli.ts scout --deep",
+    "scout:source": "tsx src/cli.ts scout --source",
+    "analyze": "tsx src/cli.ts analyze",
+    "report": "tsx src/cli.ts report",
+    "report:weekly": "tsx src/cli.ts report weekly",
+    "status": "tsx src/cli.ts status",
+    "sources": "tsx src/cli.ts sources",
+    "publish": "tsx src/cli.ts publish",
+    "daemon": "tsx src/daemon.ts",
+    "test": "vitest",
+    "test:run": "vitest run"
   },
   "dependencies": {
-    "@huggingface/inference": "^2.6.0"
+    "@anthropic-ai/sdk": "^0.30.0",
+    "commander": "^12.1.0",
+    "date-fns": "^3.6.0",
+    "glob": "^10.4.0"
   },
   "devDependencies": {
-    "@types/node": "^20.10.0",
-    "tsx": "^4.7.0",
-    "typescript": "^5.3.3"
+    "@types/node": "^20.14.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.5.0",
+    "vitest": "^2.0.0"
   },
   "packageManager": "pnpm@8.15.0",
   "engines": {
     "node": ">=20.0.0"
-  }
+  },
+  "keywords": [
+    "beeper",
+    "matrix",
+    "mcp",
+    "scouting",
+    "automation",
+    "analysis"
+  ],
+  "author": "beeper-community",
+  "license": "MIT"
 }

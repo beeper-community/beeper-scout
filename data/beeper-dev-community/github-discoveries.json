@@ -1,0 +1,136 @@
+{
+  "metadata": {
+    "scoutedAt": "2026-01-24T06:00:00.000Z",
+    "source": "Beeper Developer Community"
+  },
+  "officialBeeper": [
+    {
+      "name": "beeper/groupme",
+      "url": "https://github.com/beeper/groupme",
+      "description": "GroupMe bridge (outdated, bounty available for update)",
+      "status": "needs-update",
+      "bounty": true
+    },
+    {
+      "name": "TextsHQ/platform-bumble",
+      "url": "https://github.com/TextsHQ/platform-bumble",
+      "description": "Open-sourced Bumble reverse engineering from Texts.com",
+      "status": "reference-code",
+      "bounty": true,
+      "notes": "Dating app bridge reference implementation"
+    }
+  ],
+  "communityProjects": [
+    {
+      "name": "beeper-community/update-beeper",
+      "url": "https://github.com/beeper-community/update-beeper",
+      "author": "rob",
+      "description": "Arch Linux Beeper updater with self-healing and automatic rollback",
+      "category": "utilities",
+      "mentionedAt": "2026-01-16"
+    },
+    {
+      "name": "beeper-community/beeper-pulse",
+      "url": "https://github.com/beeper-community/beeper-pulse",
+      "author": "rob",
+      "description": "Automated monitoring and status page for Beeper ecosystem",
+      "category": "monitoring",
+      "mentionedAt": "2026-01-22"
+    },
+    {
+      "name": "johnburnett/beepex",
+      "url": "https://github.com/johnburnett/beepex",
+      "author": "John Burnett",
+      "description": "Bulk chat export tool for Beeper",
+      "category": "export",
+      "mentionedAt": "2025-11-17"
+    },
+    {
+      "name": "blqke/beepcli",
+      "url": "https://github.com/blqke/beepcli",
+      "author": "jlibert",
+      "description": "CLI for Beeper with SKILL.md for Claude agent integration",
+      "category": "cli",
+      "mentionedAt": "2026-01-14"
+    },
+    {
+      "name": "keithah/matrix-hostex-bridge",
+      "url": "https://github.com/keithah/matrix-hostex-bridge",
+      "author": "keith",
+      "description": "Matrix bridge for Hostex property management system",
+      "category": "bridge",
+      "notes": "Vibe coded with Claude Code",
+      "mentionedAt": "2026-01-23"
+    },
+    {
+      "name": "ErdemGKSL/beeper-automations",
+      "url": "https://github.com/ErdemGKSL/beeper-automations",
+      "author": "erdemdev",
+      "description": "Automation scripts for Beeper",
+      "category": "automation",
+      "mentionedAt": "2025-12-12"
+    },
+    {
+      "name": "martinp0/beeper-teams-bridge",
+      "url": "https://github.com/martinp0/beeper-teams-bridge",
+      "author": "Martin Pohl",
+      "description": "Microsoft Teams bridge for Beeper",
+      "category": "bridge",
+      "mentionedAt": "2025-11-24"
+    },
+    {
+      "name": "gomuks/gomuks",
+      "url": "https://github.com/gomuks/gomuks",
+      "author": "tulir",
+      "description": "Terminal Matrix client in Go",
+      "category": "client",
+      "mentionedAt": "2025-11-17"
+    },
+    {
+      "name": "iFixRobots/emaildawg",
+      "url": "https://github.com/iFixRobots/emaildawg",
+      "author": "iFixRobots",
+      "description": "Email read-only integration",
+      "category": "bridge",
+      "notes": "Read only"
+    }
+  ],
+  "gists": [
+    {
+      "name": "Beeper Deep Links Documentation",
+      "url": "https://gist.github.com/0xdevalias/3d2f5a861335cc1277b21a29d1285cfe",
+      "author": "devalias",
+      "description": "Comprehensive documentation of Beeper desktop deep links and electron hacks"
+    },
+    {
+      "name": "Beeper Polling Daemon",
+      "url": "https://gist.github.com/notnotrishi/0f2c92f48f55c19c7feb6b81f767b634",
+      "author": "Rishi",
+      "description": "Lightweight C daemon for webhook-like polling (<1MB memory)"
+    }
+  ],
+  "externalResources": [
+    {
+      "name": "WhatsApp Theme for Beeper",
+      "url": "https://hdobmacko.notion.site/Beeper-Whatsapp-theme-2f13401cb0fd801e838bf7584c39309f",
+      "author": "harry",
+      "description": "WhatsApp-style theme to make Beeper feel familiar",
+      "category": "theme"
+    }
+  ],
+  "bountyOpportunities": [
+    {
+      "target": "Dating App Bridges (Tinder, Bumble, Hinge)",
+      "difficulty": "hard",
+      "notes": "Reverse engineering required, Bumble code available as reference",
+      "resources": ["https://github.com/TextsHQ/platform-bumble"]
+    },
+    {
+      "target": "GroupMe Bridge",
+      "difficulty": "medium",
+      "notes": "Existing code needs bridgev2 rewrite",
+      "resources": ["https://github.com/beeper/groupme"],
+      "offer": "GitHub sponsorship for working version"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "rooms": [
+    {
+      "id": "!VRvJRVNZDbRuKAsKvK:beeper.com",
+      "name": "Beeper Developer Community",
+      "type": "matrix",
+      "priority": 1,
+      "enabled": true,
+      "topics": ["api", "mcp", "bridges", "automation", "webhooks", "headless"],
+      "scoutConfig": {
+        "fullHistory": true,
+        "incrementalAfter": "2026-01-24",
+        "batchSize": 100
+      },
+      "keyPeople": ["batuhan", "tulir", "Eric Migicovsky"],
+      "notes": "Primary developer community - MCP launched Aug 31, 2025"
+    },
+    {
+      "id": "!self-hosted-bridges:beeper.com",
+      "name": "Beeper Self-Hosted Bridges",
+      "type": "matrix",
+      "priority": 4,
+      "enabled": true,
+      "topics": ["bridges", "self-hosting", "docker", "mautrix"],
+      "scoutConfig": {
+        "fullHistory": false,
+        "lookbackDays": 90
+      },
+      "notes": "Self-hosting bridge discussions"
+    },
+    {
+      "id": "!beeper-sdk:beeper.com",
+      "name": "Beeper SDK",
+      "type": "matrix",
+      "priority": 4,
+      "enabled": true,
+      "topics": ["sdk", "development", "api"],
+      "scoutConfig": {
+        "fullHistory": false,
+        "lookbackDays": 90
+      },
+      "notes": "SDK development discussions"
+    }
+  ],
+  "discovery": {
+    "autoDiscover": false,
+    "suggestNewRooms": true
+  }
+}

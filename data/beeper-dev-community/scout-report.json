@@ -1,0 +1,192 @@
+{
+  "metadata": {
+    "roomId": "!VRvJRVNZDbRuKAsKvK:beeper.com",
+    "roomName": "Beeper Developer Community",
+    "scoutedAt": "2026-01-24T12:00:00.000Z",
+    "scoutMethod": "complete-pagination",
+    "dateRange": {
+      "earliest": "2025-08-31T20:28:09.797Z",
+      "latest": "2026-01-24T06:00:00.000Z"
+    },
+    "roomAge": "~5 months",
+    "notes": "Paginated from most recent to room creation via sortKey-based cursor pagination"
+  },
+  "statistics": {
+    "totalMessagesEstimate": 9000,
+    "messageIdRange": {
+      "earliest": 77447,
+      "latest": 86500
+    },
+    "uniqueParticipants": 463,
+    "roomCreatedBy": "batuhan",
+    "firstCommunityMessage": {
+      "sender": "Cam",
+      "text": "oh hello",
+      "timestamp": "2025-08-31T20:28:09.797Z"
+    }
+  },
+  "topContributors": [
+    {"name": "batuhan", "role": "Beeper team, community liaison, main responder"},
+    {"name": "Cam (cameronaaron)", "role": "Power user, early adopter, first community member"},
+    {"name": "David (mackid1993)", "role": "Active tester, Windows user, voice transcription advocate"},
+    {"name": "devalias", "role": "Documentation, deep links, reverse engineering"},
+    {"name": "John Burnett", "role": "beepex creator, API bug reporter"},
+    {"name": "keith", "role": "matrix-hostex-bridge, Poke power user"},
+    {"name": "tulir", "role": "Bridge developer (maunium.net)"},
+    {"name": "ringofowl", "role": "Early tester, GroupMe interested"},
+    {"name": "rob", "role": "update-beeper, beeper-pulse, Arch Linux"},
+    {"name": "Clari", "role": "Early adopter, Linux user"},
+    {"name": "Adrien", "role": "Poke automations expert"},
+    {"name": "jasonryer", "role": "n8n integration expert"},
+    {"name": "Rishi", "role": "Polling daemon creator"},
+    {"name": "Eric Migicovsky", "role": "Beeper founder (Pebble connection)"}
+  ],
+  "keyMilestones": [
+    {
+      "date": "2025-08-31",
+      "event": "Room created, MCP public beta launched",
+      "details": "batuhan created room, first docs at developers.beeper.com/desktop-api"
+    },
+    {
+      "date": "2025-08-31",
+      "event": "First community member joins",
+      "details": "Cam joins with 'oh hello', begins testing MCP"
+    },
+    {
+      "date": "2025-08-31",
+      "event": "Android MCP announced",
+      "details": "github.com/beeper/mcp-android, content providers API"
+    },
+    {
+      "date": "2025-08-31",
+      "event": "Claude Desktop MCP config shared",
+      "details": "First SSE config: localhost:23373/v0/sse via npx mcp-remote"
+    },
+    {
+      "date": "2025-09-01",
+      "event": "MCP docs formalized",
+      "details": "developers.beeper.com/desktop-api/mcp/#claude-desktop"
+    },
+    {
+      "date": "2025-09-07",
+      "event": "rob joins the community",
+      "details": "First messages: 'Hello everyone', WhatsApp contact photos question"
+    },
+    {
+      "date": "2025-09-15",
+      "event": "nginx reverse proxy solution shared",
+      "details": "Community workaround for n8n Docker networking"
+    },
+    {
+      "date": "2025-09-20",
+      "event": "LLM reply bot demo",
+      "details": "barns demos !b command for AI replies"
+    },
+    {
+      "date": "2025-09-22",
+      "event": "Deep links documentation",
+      "details": "devalias shares comprehensive gist"
+    },
+    {
+      "date": "2025-09-25",
+      "event": "Vibe coding bridges discussed",
+      "details": "keith shares matrix-hostex-bridge built with Claude Code"
+    },
+    {
+      "date": "2025-10-01",
+      "event": "memory.store MCP shared",
+      "details": "ishitajindal shares MCP for long-term memory"
+    },
+    {
+      "date": "2025-11-17",
+      "event": "beepex announced",
+      "details": "John Burnett shares chat export tool"
+    },
+    {
+      "date": "2026-01-14",
+      "event": "beepcli launched",
+      "details": "jlibert shares CLI with SKILL.md for Claude"
+    },
+    {
+      "date": "2026-01-16",
+      "event": "update-beeper shared",
+      "details": "rob shares Arch Linux updater"
+    },
+    {
+      "date": "2026-01-22",
+      "event": "beeper-pulse announced",
+      "details": "rob shares status monitoring tool"
+    },
+    {
+      "date": "2026-01-23",
+      "event": "Attachments + editing shipped",
+      "details": "Major API milestone in Nightly"
+    },
+    {
+      "date": "2026-01-24",
+      "event": "CLI beta offered",
+      "details": "batuhan offers CLI beta testing"
+    }
+  ],
+  "urlsDiscovered": {
+    "officialDocs": [
+      "https://developers.beeper.com/desktop-api",
+      "https://developers.beeper.com/desktop-api/#get-started",
+      "https://developers.beeper.com/desktop-api/mcp/#claude-desktop",
+      "https://developers.beeper.com/content-providers",
+      "https://www.beeper.com/mcp"
+    ],
+    "githubOfficial": [
+      "https://github.com/beeper/groupme",
+      "https://github.com/beeper/mcp-android",
+      "https://github.com/TextsHQ/platform-bumble",
+      "https://github.com/mautrix/go"
+    ],
+    "githubCommunity": [
+      "https://github.com/beeper-community/update-beeper",
+      "https://github.com/beeper-community/beeper-pulse",
+      "https://github.com/johnburnett/beepex",
+      "https://github.com/blqke/beepcli",
+      "https://github.com/keithah/matrix-hostex-bridge",
+      "https://github.com/ErdemGKSL/beeper-automations",
+      "https://github.com/martinp0/beeper-teams-bridge",
+      "https://github.com/gomuks/gomuks",
+      "https://github.com/iFixRobots/emaildawg"
+    ],
+    "gists": [
+      "https://gist.github.com/0xdevalias/3d2f5a861335cc1277b21a29d1285cfe",
+      "https://gist.github.com/notnotrishi/0f2c92f48f55c19c7feb6b81f767b634"
+    ],
+    "external": [
+      "https://hdobmacko.notion.site/Beeper-Whatsapp-theme-2f13401cb0fd801e838bf7584c39309f"
+    ]
+  },
+  "topicHeatMap": {
+    "webhooks": {"heat": "critical", "status": "planned", "mentions": 50},
+    "mcp-integrations": {"heat": "very-high", "status": "active", "mentions": 200},
+    "headless-mode": {"heat": "high", "status": "requested", "mentions": 40},
+    "desktop-api": {"heat": "high", "status": "active", "mentions": 150},
+    "bridge-development": {"heat": "high", "status": "bounties-available", "mentions": 60},
+    "attachments-api": {"heat": "high", "status": "shipped", "mentions": 30},
+    "automation": {"heat": "medium", "status": "community-driven", "mentions": 40},
+    "export-tools": {"heat": "medium", "status": "active", "mentions": 25}
+  },
+  "bountyOpportunities": [
+    {
+      "target": "Dating App Bridges (Tinder, Bumble, Hinge)",
+      "difficulty": "hard",
+      "notes": "Reverse engineering required, Bumble code open-sourced at TextsHQ/platform-bumble"
+    },
+    {
+      "target": "GroupMe Bridge Update",
+      "difficulty": "medium",
+      "notes": "Existing code at beeper/groupme needs bridgev2 rewrite, GitHub sponsorship offered"
+    }
+  ],
+  "emergingTrends": [
+    "Vibe coding bridges with Claude Code",
+    "AI assistants via MCP replacing IFTTT/Zapier",
+    "Headless/server deployment demand",
+    "Pebble/smartwatch integration interest"
+  ]
+}

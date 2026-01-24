@@ -1,9 +1,9 @@
 /**
- * AI-powered content analyzer using Hugging Face Inference API
+ * AI-powered content analyzer using Claude API
  * Called as fallback when rules-based analyzer returns null (ambiguous cases)
  */
 
-import { HfInference } from "@huggingface/inference";
+import Anthropic from "@anthropic-ai/sdk";
 import type {
   AIAnalysisRequest,
   AIAnalysisResponse,
@@ -11,11 +11,23 @@ import type {
   DiscoveryType,
 } from "../types.js";
 
-// Initialize Hugging Face client
-const hf = new HfInference(process.env.HUGGINGFACE_API_TOKEN);
+// Lazy-initialize the Anthropic client
+let anthropicClient: Anthropic | null = null;
+
+function getClient(): Anthropic | null {
+  if (!process.env.ANTHROPIC_API_KEY) {
+    return null;
+  }
+  if (!anthropicClient) {
+    anthropicClient = new Anthropic({
+      apiKey: process.env.ANTHROPIC_API_KEY,
+    });
+  }
+  return anthropicClient;
+}
 
 // Model to use for classification
-const MODEL = "meta-llama/Llama-3.2-3B-Instruct";
+const MODEL = "claude-sonnet-4-20250514";
 
 // Valid values for parsing
 const VALID_CATEGORIES: DiscoveryCategory[] = [
@@ -41,7 +53,7 @@ const VALID_TYPES: DiscoveryType[] = [
  * Check if AI analysis is available (API token is set)
  */
 export function isAIAvailable(): boolean {
-  return !!process.env.HUGGINGFACE_API_TOKEN;
+  return !!process.env.ANTHROPIC_API_KEY;
 }
 
 /**
@@ -137,7 +149,7 @@ function parseResponse(
 }
 
 /**
- * Analyze content using Hugging Face AI model
+ * Analyze content using Claude AI model
  * Falls back gracefully on error
  */
 export async function analyzeWithAI(
@@ -153,24 +165,28 @@ export async function analyzeWithAI(
   };
 
   // Check if API is available
-  if (!isAIAvailable()) {
+  const client = getClient();
+  if (!client) {
     return fallbackResponse;
   }
 
   try {
     const prompt = buildPrompt(request);
 
-    const response = await hf.textGeneration({
+    const response = await client.messages.create({
       model: MODEL,
-      inputs: prompt,
-      parameters: {
-        max_new_tokens: 200,
-        temperature: 0.3,
-        return_full_text: false,
-      },
+      max_tokens: 200,
+      messages: [
+        {
+          role: "user",
+          content: prompt,
+        },
+      ],
     });
 
-    const generatedText = response.generated_text;
+    // Extract text from response
+    const textBlock = response.content.find((block) => block.type === "text");
+    const generatedText = textBlock?.type === "text" ? textBlock.text : "";
 
     if (!generatedText || generatedText.trim().length === 0) {
       return fallbackResponse;
@@ -180,7 +196,7 @@ export async function analyzeWithAI(
   } catch (error) {
     // Log error for debugging but don't crash
     console.error(
-      "[AI Analyzer] Error calling Hugging Face API:",
+      "[AI Analyzer] Error calling Claude API:",
       error instanceof Error ? error.message : String(error)
     );
     return fallbackResponse;
